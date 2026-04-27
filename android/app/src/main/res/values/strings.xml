@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Rainberlla</string>
+    <string name="title_activity_main">Rainberlla</string>
+    <string name="package_name">com.rainberlla.app</string>
+    <string name="custom_url_scheme">com.rainberlla.app</string>
+</resources>
