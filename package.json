@@ -7,11 +7,20 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@capacitor/cli": "^8.7.2",
+    "@eslint/js": "^9.39.5",
     "@vitejs/plugin-react-swc": "^4.3.3",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
     "typescript": "~6.0.2",
     "vite": "^8.4.6"
   },
