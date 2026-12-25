@@ -5,7 +5,7 @@ import AuthLayout from './AuthLayout';
 const SignIn = ({ onSwitch, onSubmit }) => {
   const [formData, setFormData] = useState({
     mobile: '',
-    password: ''
+    password: '',
   });
 
   const handleChange = (e) => {
@@ -18,13 +18,12 @@ const SignIn = ({ onSwitch, onSubmit }) => {
   };
 
   return (
-    <AuthLayout 
-      title="Welcome Back" 
-      subtitle="Sign in to your account"
-    >
+    <AuthLayout title="Welcome Back" subtitle="Sign in to your account">
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider ml-1">Mobile Number</label>
+          <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider ml-1">
+            Mobile Number
+          </label>
           <div className="relative">
             <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
             <input
@@ -40,8 +39,13 @@ const SignIn = ({ onSwitch, onSubmit }) => {
 
         <div className="space-y-2">
           <div className="flex justify-between items-center px-1">
-            <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Password</label>
-            <button type="button" className="text-xs text-green-500 font-bold hover:underline bg-transparent border-none">
+            <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+              Password
+            </label>
+            <button
+              type="button"
+              className="text-xs text-green-500 font-bold hover:underline bg-transparent border-none"
+            >
               Forgot?
             </button>
           </div>
@@ -58,14 +62,17 @@ const SignIn = ({ onSwitch, onSubmit }) => {
           </div>
         </div>
 
-        <button type="submit" className="btn-primary bg-green-500 hover:bg-green-600 text-white mt-4">
+        <button
+          type="submit"
+          className="btn-primary bg-green-500 hover:bg-green-600 text-white mt-4"
+        >
           Sign In
           <ArrowRight size={20} />
         </button>
 
         <p className="text-center text-slate-400 text-sm mt-8">
           New to Garden of words?{' '}
-          <button 
+          <button
             type="button"
             onClick={onSwitch}
             className="text-green-500 font-bold hover:underline bg-transparent border-none"

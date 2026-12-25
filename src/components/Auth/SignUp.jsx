@@ -7,7 +7,7 @@ const SignUp = ({ onSwitch, onSubmit }) => {
   const [formData, setFormData] = useState({
     name: '',
     mobile: '',
-    password: ''
+    password: '',
   });
 
   const handleChange = (e) => {
@@ -20,13 +20,12 @@ const SignUp = ({ onSwitch, onSubmit }) => {
   };
 
   return (
-    <AuthLayout 
-      title="Create Account" 
-      subtitle="Join the Garden of words community"
-    >
+    <AuthLayout title="Create Account" subtitle="Join the Garden of words community">
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider ml-1">Full Name</label>
+          <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider ml-1">
+            Full Name
+          </label>
           <div className="relative">
             <User className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
             <input
@@ -41,7 +40,9 @@ const SignUp = ({ onSwitch, onSubmit }) => {
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider ml-1">Mobile Number</label>
+          <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider ml-1">
+            Mobile Number
+          </label>
           <div className="relative">
             <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
             <input
@@ -56,7 +57,9 @@ const SignUp = ({ onSwitch, onSubmit }) => {
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider ml-1">Password</label>
+          <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider ml-1">
+            Password
+          </label>
           <div className="relative">
             <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
             <input
@@ -70,14 +73,17 @@ const SignUp = ({ onSwitch, onSubmit }) => {
           </div>
         </div>
 
-        <button type="submit" className="btn-primary bg-green-500 hover:bg-green-600 text-white mt-4">
+        <button
+          type="submit"
+          className="btn-primary bg-green-500 hover:bg-green-600 text-white mt-4"
+        >
           Create Account
           <ArrowRight size={20} />
         </button>
 
         <p className="text-center text-slate-400 text-sm mt-6">
           Already have an account?{' '}
-          <button 
+          <button
             type="button"
             onClick={onSwitch}
             className="text-green-500 font-bold hover:underline bg-transparent border-none"
