@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Phone, User, Lock, ArrowRight } from 'lucide-react';
 import AuthLayout from './AuthLayout';
 

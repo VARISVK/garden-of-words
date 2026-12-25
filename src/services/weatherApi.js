@@ -7,6 +7,7 @@ export const getWeather = async (lat, lon) => {
     const response = await fetch(
       `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`,
     );
+    if (!response.ok) throw new Error(`Weather request failed: ${response.status}`);
     const data = await response.json();
     return data.current_weather;
   } catch (error) {

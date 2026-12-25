@@ -66,11 +66,10 @@ function spawnParticles(count = 20) {
   });
 }
 
-const WeatherLanding = ({ onStart }) => {
+const WeatherLanding = ({ onStart, onSignIn }) => {
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [spinning, setSpinning] = useState(false);
-  const [spinDeg, setSpinDeg] = useState(0);
   const [particles, setParticles] = useState([]);
 
   useEffect(() => {
@@ -84,7 +83,9 @@ const WeatherLanding = ({ onStart }) => {
           );
           lat = pos.coords.latitude;
           lon = pos.coords.longitude;
-        } catch (e) {}
+        } catch {
+          // Location denied or unavailable: keep the London default.
+        }
       }
       const data = await getWeather(lat, lon);
       if (data) setWeather(data);
@@ -97,7 +98,6 @@ const WeatherLanding = ({ onStart }) => {
   const handleUmbrellaClick = () => {
     if (spinning) return;
 
-    setSpinDeg((prev) => prev + 360);
     setSpinning(true);
     setParticles(spawnParticles(20));
 
@@ -150,7 +150,6 @@ const WeatherLanding = ({ onStart }) => {
               height: `${drop.height}px`,
               background: `linear-gradient(to bottom, transparent, rgba(255,255,255,${drop.opacity}))`,
               borderRadius: '0 0 2px 2px',
-              transform: `rotate(${Math.atan2(drop.drift, 980) * (180 / Math.PI)}deg)`,
               filter: 'blur(0.5px)',
             }}
           />
@@ -256,7 +255,7 @@ const WeatherLanding = ({ onStart }) => {
           {/* ── UMBRELLA — idle float + click spin ── */}
           <motion.div
             onClick={handleUmbrellaClick}
-            animate={spinning ? { rotate: spinDeg } : { y: [0, -18, 0], rotate: [-2, 2, -2] }}
+            animate={spinning ? { rotate: 360 } : { y: [0, -18, 0], rotate: [-2, 2, -2] }}
             transition={
               spinning
                 ? { duration: 0.5, ease: [0.15, 0.85, 0.35, 1.1] }
@@ -362,6 +361,7 @@ const WeatherLanding = ({ onStart }) => {
         </button>
         <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
           <button
+            onClick={onSignIn}
             onMouseEnter={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.7)')}
             onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.35)')}
             style={{
