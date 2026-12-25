@@ -10,20 +10,22 @@ function App() {
     setCurrentScreen('signup');
   };
 
-  const handleSignInSubmit = (data) => {
-    console.log('Sign In data:', data);
+  // Authentication is a mock: there is no backend, and the form data is discarded.
+  // Never log it, it contains the password.
+  const handleSignInSubmit = () => {
     alert('Sign In successful (Mock)');
   };
 
-  const handleSignUpSubmit = (data) => {
-    console.log('Sign Up data:', data);
+  const handleSignUpSubmit = () => {
     alert('Account created successfully (Mock)');
     setCurrentScreen('signin');
   };
 
   return (
     <div className="h-full w-full">
-      {currentScreen === 'landing' && <WeatherLanding onStart={handleStart} />}
+      {currentScreen === 'landing' && (
+        <WeatherLanding onStart={handleStart} onSignIn={() => setCurrentScreen('signin')} />
+      )}
 
       {currentScreen === 'signin' && (
         <SignIn onSwitch={() => setCurrentScreen('signup')} onSubmit={handleSignInSubmit} />
