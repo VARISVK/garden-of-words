@@ -14,22 +14,3 @@ export const getWeather = async (lat, lon) => {
     return null;
   }
 };
-
-/**
- * Maps Open-Meteo weather codes to our app themes
- * WMO Weather interpretation codes (WW)
- * https://open-meteo.com/en/docs
- */
-export const getThemeFromCode = (code) => {
-  if (code === undefined) return 'rainy'; // Default
-  
-  // Rainy/Snowy codes: 51-67, 71-86, 95-99
-  const rainyCodes = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77, 80, 81, 82, 85, 86, 95, 96, 99];
-  
-  if (rainyCodes.includes(code)) {
-    return 'rainy';
-  }
-  
-  // Summer/Clear codes: 0, 1, 2, 3
-  return 'summer';
-};
